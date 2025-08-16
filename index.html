@@ -68,6 +68,15 @@
             color: #a5b4fc; /* indigo-300 */
             border-bottom-color: #a5b4fc;
         }
+
+        /* Styles for the order book depth visualization */
+        .depth-bar {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            z-index: 0;
+            opacity: 0.2;
+        }
     </style>
 </head>
 <body class="text-gray-200 overflow-x-hidden">
@@ -120,7 +129,40 @@
 
                 <!-- VIEW 2: Marketplace -->
                 <div id="marketplaceView" class="hidden">
-                     <div class="text-center"><h2 class="text-4xl lg:text-5xl font-extrabold text-white">Data Bounties</h2><p class="mt-4 max-w-2xl mx-auto text-lg text-gray-400">Contribute your anonymized data to research and earn rewards. Browse active requests from trusted institutions.</p></div>
+                    <!-- NEW: Order Book Visualization -->
+                    <div class="card-glow rounded-2xl p-6 mb-12">
+                        <h3 class="text-xl font-bold text-white mb-4">Live ECG Data Order Book</h3>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <!-- Bids (Buy Wall) -->
+                            <div>
+                                <table class="w-full text-xs text-left">
+                                    <thead>
+                                        <tr class="text-gray-400">
+                                            <th class="p-2">Price (USD)</th>
+                                            <th class="p-2 text-right">Amount (Records)</th>
+                                            <th class="p-2 text-right">Total (USD)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="bids-table"></tbody>
+                                </table>
+                            </div>
+                            <!-- Asks (Sell Wall) -->
+                            <div>
+                                <table class="w-full text-xs text-left">
+                                    <thead>
+                                        <tr class="text-gray-400">
+                                            <th class="p-2">Price (USD)</th>
+                                            <th class="p-2 text-right">Amount (Records)</th>
+                                            <th class="p-2 text-right">Total (USD)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="asks-table"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center"><h2 class="text-4xl lg:text-5xl font-extrabold text-white">Data Bounties</h2><p class="mt-4 max-w-2xl mx-auto text-lg text-gray-400">Contribute your anonymized data to research and earn rewards. Browse active requests from trusted institutions.</p></div>
                     <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><div class="card-glow rounded-2xl p-6 flex flex-col"><div class="flex-grow"><div class="flex justify-between items-start"><h4 class="text-lg font-bold text-white">Karolinska Institute</h4><span class="bg-purple-500/20 text-purple-300 text-xs font-semibold px-2.5 py-0.5 rounded-full">Sleep Study</span></div><p class="mt-2 text-sm text-gray-400">Seeking sleep pattern data for a study on circadian rhythms and their effect on metabolic health.</p><div class="mt-4 space-y-2 text-sm"><div class="flex items-center"><i data-lucide="target" class="w-4 h-4 mr-2 text-indigo-400"></i><span>Population: Male, 30-40 Yrs</span></div><div class="flex items-center"><i data-lucide="calendar" class="w-4 h-4 mr-2 text-indigo-400"></i><span>Duration: 30 Days</span></div><div class="flex items-center"><i data-lucide="database" class="w-4 h-4 mr-2 text-indigo-400"></i><span>Data: Sleep Stages, Duration</span></div></div></div><div class="mt-6 pt-4 border-t border-gray-700 flex justify-between items-center"><div><p class="text-xs text-gray-400">Reward</p><p class="font-bold text-white">0.08 ETH</p></div><button class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2 px-4 rounded-lg text-sm">Contribute Data</button></div></div><div class="card-glow rounded-2xl p-6 flex flex-col"><div class="flex-grow"><div class="flex justify-between items-start"><h4 class="text-lg font-bold text-white">PharmaCorp R&D</h4><span class="bg-teal-500/20 text-teal-300 text-xs font-semibold px-2.5 py-0.5 rounded-full">Clinical Trial</span></div><p class="mt-2 text-sm text-gray-400">Requesting continuous ECG data to monitor cardiac safety in a new drug trial. Participants must meet specific health criteria.</p><div class="mt-4 space-y-2 text-sm"><div class="flex items-center"><i data-lucide="target" class="w-4 h-4 mr-2 text-indigo-400"></i><span>Population: All Genders, 50+ Yrs</span></div><div class="flex items-center"><i data-lucide="calendar" class="w-4 h-4 mr-2 text-indigo-400"></i><span>Duration: 90 Days</span></div><div class="flex items-center"><i data-lucide="activity" class="w-4 h-4 mr-2 text-indigo-400"></i><span>Data: Raw ECG Stream</span></div></div></div><div class="mt-6 pt-4 border-t border-gray-700 flex justify-between items-center"><div><p class="text-xs text-gray-400">Reward</p><p class="font-bold text-white">0.05 ETH / day</p></div><button class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2 px-4 rounded-lg text-sm">Learn More</button></div></div><div class="card-glow rounded-2xl p-6 flex flex-col"><div class="flex-grow"><div class="flex justify-between items-start"><h4 class="text-lg font-bold text-white">FitLife Analytics</h4><span class="bg-sky-500/20 text-sky-300 text-xs font-semibold px-2.5 py-0.5 rounded-full">Fitness Research</span></div><p class="mt-2 text-sm text-gray-400">Aggregating daily activity and heart rate data to build predictive models for fitness and endurance improvements.</p><div class="mt-4 space-y-2 text-sm"><div class="flex items-center"><i data-lucide="target" class="w-4 h-4 mr-2 text-indigo-400"></i><span>Population: Active Adults</span></div><div class="flex items-center"><i data-lucide="calendar" class="w-4 h-4 mr-2 text-indigo-400"></i><span>Duration: Ongoing</span></div><div class="flex items-center"><i data-lucide="footprints" class="w-4 h-4 mr-2 text-indigo-400"></i><span>Data: Steps, Heart Rate</span></div></div></div><div class="mt-6 pt-4 border-t border-gray-700 flex justify-between items-center"><div><p class="text-xs text-gray-400">Reward</p><p class="font-bold text-white">Micro-payments</p></div><button class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2 px-4 rounded-lg text-sm">Contribute Data</button></div></div></div>
                 </div>
                 
@@ -133,58 +175,16 @@
                 <!-- VIEW 4: Connect to Healthcare -->
                 <div id="connectView" class="hidden">
                     <div class="text-center"><h2 class="text-4xl lg:text-5xl font-extrabold text-white">Integrate With Your Healthcare</h2><p class="mt-4 max-w-3xl mx-auto text-lg text-gray-400">Securely share your real-time data with trusted healthcare providers or run your vitals through certified AI algorithms for proactive screening.</p></div>
-
                     <div class="mt-16 max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
-                        <!-- EHR Connection Card -->
-                        <div class="card-glow rounded-2xl p-8">
-                            <h3 class="text-2xl font-bold text-white flex items-center"><i data-lucide="link" class="mr-3 text-indigo-400"></i>EHR & Provider Connection</h3>
-                            <p class="mt-4 text-gray-400">Grant your doctor or clinic permission to view your live wearable data through a secure API connector. You are always in control of what is shared and can revoke access at any time.</p>
-                            <div class="mt-6 bg-black/20 rounded-lg p-4 border border-gray-700">
-                                <div class="flex items-center justify-between">
-                                    <div class="flex items-center space-x-3">
-                                        <div class="bg-green-500/20 p-2 rounded-md"><i data-lucide="shield-check" class="text-green-400"></i></div>
-                                        <div>
-                                            <p class="font-semibold text-white">Karolinska University Hospital</p>
-                                            <p class="text-sm text-green-400">Active Connection</p>
-                                        </div>
-                                    </div>
-                                    <button class="text-xs text-gray-400 hover:text-white">Manage</button>
-                                </div>
-                                <div class="mt-4 text-sm text-gray-400 space-y-1">
-                                    <p class="font-semibold text-gray-300">Data Shared:</p>
-                                    <p class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-green-400"></i>Heart Rate (24h Average)</p>
-                                    <p class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-green-400"></i>Daily Activity (Steps)</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- AI Screening Card -->
-                        <div class="card-glow rounded-2xl p-8">
-                            <h3 class="text-2xl font-bold text-white flex items-center"><i data-lucide="bot" class="mr-3 text-indigo-400"></i>AI Health Screening</h3>
-                            <p class="mt-4 text-gray-400">Submit your data to certified, third-party AI algorithms to screen for potential health risks. Results are for informational purposes only.</p>
-                            
-                            <div class="mt-6 bg-black/20 rounded-lg p-4 border border-gray-700" data-screening-card>
-                                <h4 class="font-semibold text-white">Atrial Fibrillation (AFib) Detector</h4>
-                                <p class="text-xs text-gray-500 mb-3">Certified by HealthAI Consortium</p>
-                                <p class="text-sm text-gray-400">Analyzes heart rate variability over 24 hours to detect patterns that may indicate AFib.</p>
-                                <div class="screening-result mt-4 text-sm hidden"></div>
-                                <div class="mt-4 flex justify-between items-center">
-                                    <span class="text-xs text-gray-500">Requires: 24h Heart Rate Data</span>
-                                    <button class="run-screening-btn bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2 px-3 rounded-lg text-sm">Run Screening</button>
-                                </div>
-                            </div>
-                        </div>
+                        <div class="card-glow rounded-2xl p-8"><h3 class="text-2xl font-bold text-white flex items-center"><i data-lucide="link" class="mr-3 text-indigo-400"></i>EHR & Provider Connection</h3><p class="mt-4 text-gray-400">Grant your doctor or clinic permission to view your live wearable data through a secure API connector. You are always in control of what is shared and can revoke access at any time.</p><div class="mt-6 bg-black/20 rounded-lg p-4 border border-gray-700"><div class="flex items-center justify-between"><div class="flex items-center space-x-3"><div class="bg-green-500/20 p-2 rounded-md"><i data-lucide="shield-check" class="text-green-400"></i></div><div><p class="font-semibold text-white">Karolinska University Hospital</p><p class="text-sm text-green-400">Active Connection</p></div></div><button class="text-xs text-gray-400 hover:text-white">Manage</button></div><div class="mt-4 text-sm text-gray-400 space-y-1"><p class="font-semibold text-gray-300">Data Shared:</p><p class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-green-400"></i>Heart Rate (24h Average)</p><p class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-green-400"></i>Daily Activity (Steps)</p></div></div></div>
+                        <div class="card-glow rounded-2xl p-8"><h3 class="text-2xl font-bold text-white flex items-center"><i data-lucide="bot" class="mr-3 text-indigo-400"></i>AI Health Screening</h3><p class="mt-4 text-gray-400">Submit your data to certified, third-party AI algorithms to screen for potential health risks. Results are for informational purposes only.</p><div class="mt-6 bg-black/20 rounded-lg p-4 border border-gray-700" data-screening-card><h4 class="font-semibold text-white">Atrial Fibrillation (AFib) Detector</h4><p class="text-xs text-gray-500 mb-3">Certified by HealthAI Consortium</p><p class="text-sm text-gray-400">Analyzes heart rate variability over 24 hours to detect patterns that may indicate AFib.</p><div class="screening-result mt-4 text-sm hidden"></div><div class="mt-4 flex justify-between items-center"><span class="text-xs text-gray-500">Requires: 24h Heart Rate Data</span><button class="run-screening-btn bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2 px-3 rounded-lg text-sm">Run Screening</button></div></div></div>
                     </div>
                 </div>
 
                 <!-- VIEW 5: Why HealthChain? -->
                 <div id="whyView" class="hidden">
                     <div class="text-center"><h2 class="text-4xl lg:text-5xl font-extrabold text-white">The Future of Health Data is Decentralized</h2><p class="mt-4 max-w-3xl mx-auto text-lg text-gray-400">HealthChain is building a new paradigm for health data, empowering individuals and accelerating innovation in a secure, transparent, and equitable way.</p></div>
-                    <div class="mt-16 max-w-4xl mx-auto space-y-12">
-                        <div class="card-glow rounded-2xl p-8"><h3 class="text-2xl font-bold text-white flex items-center"><i data-lucide="gem" class="mr-3 text-indigo-400"></i>Our Purpose</h3><p class="mt-4 text-gray-300">In today's world, your most personal data—your health data—is fragmented, siloed in proprietary systems, and often monetized without your consent or benefit. HealthChain was created to change this. Our purpose is to give you back control. We are creating a decentralized marketplace where you, the individual, can securely manage, share, and monetize your wearable health data on your own terms. We believe this will not only create a new economic opportunity for individuals but also dramatically accelerate medical research and AI-driven health innovation by providing access to rich, real-world data.</p></div>
-                        <div class="card-glow rounded-2xl p-8"><h3 class="text-2xl font-bold text-white flex items-center"><i data-lucide="cpu" class="mr-3 text-indigo-400"></i>The Technology</h3><p class="mt-4 text-gray-300">HealthChain is a decentralized application (DApp) built on a foundation of cutting-edge, secure technologies:</p><ul class="mt-4 space-y-2 list-disc list-inside text-gray-400"><li><strong>Blockchain Agnostic Principles:</strong> While launching on Flare, our architecture is designed for a multi-chain future, ensuring interoperability.</li><li><strong>Smart Contracts:</strong> Data transactions are governed by self-executing smart contracts, ensuring that data is only exchanged when payment is confirmed, and access is granted according to predefined rules.</li><li><strong>Decentralized Identity (DID):</strong> Users control their own identity, authenticating without relying on a central authority.</li><li><strong>Privacy-Preserving Computation:</strong> We are exploring technologies like Zero-Knowledge Proofs (ZKPs) and Federated Learning to allow AI models to be trained on data without exposing the raw data itself.</li></ul></div>
-                        <div class="card-glow rounded-2xl p-8"><h3 class="text-2xl font-bold text-white flex items-center"><i data-lucide="sparkles" class="mr-3 text-indigo-400"></i>Why Build on Flare Network?</h3><p class="mt-4 text-gray-300">Choosing the right blockchain is critical for a data-intensive application like HealthChain. We chose Flare for several key advantages that align perfectly with our vision:</p><ul class="mt-4 space-y-3 text-gray-300"><li class="flex items-start"><i data-lucide="database-zap" class="w-5 h-5 mr-3 mt-1 text-cyan-400 flex-shrink-0"></i><div><strong>The State Connector:</strong> Flare's native interoperability protocol is revolutionary. It allows smart contracts on Flare to securely and trustlessly access data from other blockchains and Web2 APIs. This is crucial for HealthChain, as it enables us to verify data from wearable device APIs (like Garmin's) on-chain, ensuring the data sold is authentic and hasn't been tampered with.</div></li><li class="flex items-start"><i data-lucide="layers" class="w-5 h-5 mr-3 mt-1 text-cyan-400 flex-shrink-0"></i><div><strong>Flare Time Series Oracle (FTSO):</strong> For a data marketplace, having reliable, decentralized price feeds is essential. The FTSO provides highly decentralized oracles that feed into the network, ensuring fair and accurate pricing for data assets without relying on a centralized source.</div></li><li class="flex items-start"><i data-lucide="zap" class="w-5 h-5 mr-3 mt-1 text-cyan-400 flex-shrink-0"></i><div><strong>Low-Cost, High-Throughput Transactions:</strong> Wearable data involves frequent, small transactions. Flare's architecture is built for efficiency, ensuring that the cost of recording data points on the blockchain remains negligible, making micro-transactions for data streams economically viable.</div></li></ul></div>
-                    </div>
+                    <div class="mt-16 max-w-4xl mx-auto space-y-12"><div class="card-glow rounded-2xl p-8"><h3 class="text-2xl font-bold text-white flex items-center"><i data-lucide="gem" class="mr-3 text-indigo-400"></i>Our Purpose</h3><p class="mt-4 text-gray-300">In today's world, your most personal data—your health data—is fragmented, siloed in proprietary systems, and often monetized without your consent or benefit. HealthChain was created to change this. Our purpose is to give you back control. We are creating a decentralized marketplace where you, the individual, can securely manage, share, and monetize your wearable health data on your own terms. We believe this will not only create a new economic opportunity for individuals but also dramatically accelerate medical research and AI-driven health innovation by providing access to rich, real-world data.</p></div><div class="card-glow rounded-2xl p-8"><h3 class="text-2xl font-bold text-white flex items-center"><i data-lucide="cpu" class="mr-3 text-indigo-400"></i>The Technology</h3><p class="mt-4 text-gray-300">HealthChain is a decentralized application (DApp) built on a foundation of cutting-edge, secure technologies:</p><ul class="mt-4 space-y-2 list-disc list-inside text-gray-400"><li><strong>Blockchain Agnostic Principles:</strong> While launching on Flare, our architecture is designed for a multi-chain future, ensuring interoperability.</li><li><strong>Smart Contracts:</strong> Data transactions are governed by self-executing smart contracts, ensuring that data is only exchanged when payment is confirmed, and access is granted according to predefined rules.</li><li><strong>Decentralized Identity (DID):</strong> Users control their own identity, authenticating without relying on a central authority.</li><li><strong>Privacy-Preserving Computation:</strong> We are exploring technologies like Zero-Knowledge Proofs (ZKPs) and Federated Learning to allow AI models to be trained on data without exposing the raw data itself.</li></ul></div><div class="card-glow rounded-2xl p-8"><h3 class="text-2xl font-bold text-white flex items-center"><i data-lucide="sparkles" class="mr-3 text-indigo-400"></i>Why Build on Flare Network?</h3><p class="mt-4 text-gray-300">Choosing the right blockchain is critical for a data-intensive application like HealthChain. We chose Flare for several key advantages that align perfectly with our vision:</p><ul class="mt-4 space-y-3 text-gray-300"><li class="flex items-start"><i data-lucide="database-zap" class="w-5 h-5 mr-3 mt-1 text-cyan-400 flex-shrink-0"></i><div><strong>The State Connector:</strong> Flare's native interoperability protocol is revolutionary. It allows smart contracts on Flare to securely and trustlessly access data from other blockchains and Web2 APIs. This is crucial for HealthChain, as it enables us to verify data from wearable device APIs (like Garmin's) on-chain, ensuring the data sold is authentic and hasn't been tampered with.</div></li><li class="flex items-start"><i data-lucide="layers" class="w-5 h-5 mr-3 mt-1 text-cyan-400 flex-shrink-0"></i><div><strong>Flare Time Series Oracle (FTSO):</strong> For a data marketplace, having reliable, decentralized price feeds is essential. The FTSO provides highly decentralized oracles that feed into the network, ensuring fair and accurate pricing for data assets without relying on a centralized source.</div></li><li class="flex items-start"><i data-lucide="zap" class="w-5 h-5 mr-3 mt-1 text-cyan-400 flex-shrink-0"></i><div><strong>Low-Cost, High-Throughput Transactions:</strong> Wearable data involves frequent, small transactions. Flare's architecture is built for efficiency, ensuring that the cost of recording data points on the blockchain remains negligible, making micro-transactions for data streams economically viable.</div></li></ul></div></div>
                 </div>
 
             </main>
@@ -380,6 +380,79 @@
                     scales: { y: { beginAtZero: false, grid: { color: 'rgba(255, 255, 255, 0.1)' }, ticks: { color: 'rgba(255, 255, 255, 0.7)' } }, x: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: 'rgba(255, 255, 255, 0.7)' } } }
                 }
             });
+
+            // --- NEW: Order Book Logic ---
+            let bids = [
+                { price: 0.049, amount: 5000 }, { price: 0.048, amount: 12000 },
+                { price: 0.047, amount: 8500 }, { price: 0.045, amount: 25000 },
+                { price: 0.044, amount: 32000 }, { price: 0.042, amount: 15000 },
+            ];
+            let asks = [
+                { price: 0.051, amount: 7500 }, { price: 0.052, amount: 9000 },
+                { price: 0.053, amount: 18000 }, { price: 0.055, amount: 22000 },
+                { price: 0.056, amount: 11000 }, { price: 0.058, amount: 40000 },
+            ];
+
+            const bidsTable = document.getElementById('bids-table');
+            const asksTable = document.getElementById('asks-table');
+
+            function renderOrderBook() {
+                bids.sort((a, b) => b.price - a.price);
+                asks.sort((a, b) => a.price - b.price);
+
+                let cumulativeBids = 0;
+                const totalBidVolume = bids.reduce((sum, order) => sum + (order.price * order.amount), 0);
+                
+                bidsTable.innerHTML = '';
+                for (const bid of bids) {
+                    cumulativeBids += bid.price * bid.amount;
+                    const depthPercentage = (cumulativeBids / totalBidVolume) * 100;
+                    const row = document.createElement('tr');
+                    row.className = 'relative';
+                    row.innerHTML = `
+                        <td class="p-2 relative z-10 text-green-400">${bid.price.toFixed(3)}</td>
+                        <td class="p-2 relative z-10 text-right">${bid.amount.toLocaleString()}</td>
+                        <td class="p-2 relative z-10 text-right">${(bid.price * bid.amount).toFixed(2)}</td>
+                        <div class="depth-bar right-0 bg-green-500" style="width: ${depthPercentage}%"></div>
+                    `;
+                    bidsTable.appendChild(row);
+                }
+
+                let cumulativeAsks = 0;
+                const totalAskVolume = asks.reduce((sum, order) => sum + (order.price * order.amount), 0);
+
+                asksTable.innerHTML = '';
+                for (const ask of asks) {
+                    cumulativeAsks += ask.price * ask.amount;
+                    const depthPercentage = (cumulativeAsks / totalAskVolume) * 100;
+                    const row = document.createElement('tr');
+                    row.className = 'relative';
+                    row.innerHTML = `
+                        <td class="p-2 relative z-10 text-red-400">${ask.price.toFixed(3)}</td>
+                        <td class="p-2 relative z-10 text-right">${ask.amount.toLocaleString()}</td>
+                        <td class="p-2 relative z-10 text-right">${(ask.price * ask.amount).toFixed(2)}</td>
+                        <div class="depth-bar left-0 bg-red-500" style="width: ${depthPercentage}%"></div>
+                    `;
+                    asksTable.appendChild(row);
+                }
+            }
+            
+            function updateOrders() {
+                // Simulate market activity
+                const randomBidIndex = Math.floor(Math.random() * bids.length);
+                bids[randomBidIndex].amount += Math.floor(Math.random() * 2000) - 1000;
+                if (bids[randomBidIndex].amount <= 0) bids.splice(randomBidIndex, 1);
+
+                const randomAskIndex = Math.floor(Math.random() * asks.length);
+                asks[randomAskIndex].amount += Math.floor(Math.random() * 2000) - 1000;
+                if (asks[randomAskIndex].amount <= 0) asks.splice(randomAskIndex, 1);
+
+                renderOrderBook();
+            }
+
+            // Initial render and start live updates
+            renderOrderBook();
+            setInterval(updateOrders, 3000);
         });
     </script>
 </body>
